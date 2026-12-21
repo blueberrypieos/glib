@@ -1,0 +1,4 @@
+build-aux/win32/lib.rc.in
+tests/template-tap.test.in
+tests/template.test.in
+LICENSES/LGPL-2.1-or-later.txt

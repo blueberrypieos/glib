@@ -1,0 +1,26 @@
+Description: Check for the Python test libraries when the tests are built
+ The source package holds the files the build reads. This checks for the
+ tests/lib directory when the tests option is on.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-19
+---
+--- a/meson.build
++++ b/meson.build
+@@ -1,4 +1,5 @@
+ # Modified 2026-12-19: find the pcre2-8 library by name with every compiler (LGPL-2.1 section 2(b)).
++# Modified 2026-12-19: check for the Python test libraries when the tests are built (LGPL-2.1 section 2(b)).
+ project('glib', 'c',
+   version : '2.90.2',
+   # NOTE: See the policy in docs/meson-version.md before changing the Meson dependency
+@@ -2529,7 +2530,9 @@ python_shebang = '/usr/bin/env python3'
+ python_version = python.language_version()
+ python_version_req = '>=3.7'
+ python_test_libraries_path = meson.project_source_root() / 'tests' / 'lib'
+-assert(fs.exists(python_test_libraries_path))
++if get_option('tests')
++  assert(fs.exists(python_test_libraries_path))
++endif
+ if not python_version.version_compare(python_version_req)
+   error('Requires Python @0@, @1@ found.'.format(python_version_req, python_version))
+ endif

@@ -1,0 +1,17 @@
+Description: Install glib-gettextize in native builds only
+ glib-gettextize sets up the gettext files of autotools projects. This
+ installs it in native builds only.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-19
+---
+--- a/tools/meson.build
++++ b/tools/meson.build
+@@ -1,5 +1,6 @@
++# Modified 2026-12-19: install glib-gettextize in native builds only (LGPL-2.1 section 2(b)).
+ # Install glib-gettextize executable, if a UNIX-style shell is found
+-if have_sh
++if have_sh and not meson.is_cross_build()
+   # These should not contain " quotes around the values
+   gettextize_conf = configuration_data()
+   gettextize_conf.set('PACKAGE', 'glib')

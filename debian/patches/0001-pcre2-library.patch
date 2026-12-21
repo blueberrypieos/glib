@@ -1,0 +1,24 @@
+Description: Find the pcre2-8 library by name with every compiler
+ GLib finds PCRE2 through pkg-config, and by its library name with MSVC.
+ This finds it by its library name with every compiler. The PIE pcre2
+ package installs libpcre2-8 and pcre2.h, which this finds.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-19
+---
+--- a/meson.build
++++ b/meson.build
+@@ -1,3 +1,4 @@
++# Modified 2026-12-19: find the pcre2-8 library by name with every compiler (LGPL-2.1 section 2(b)).
+ project('glib', 'c',
+   version : '2.90.2',
+   # NOTE: See the policy in docs/meson-version.md before changing the Meson dependency
+@@ -2268,6 +2269,8 @@ if not pcre2.found()
+     else
+       pcre2 = cc.find_library('pcre2-8', required : false)
+     endif
++  else
++    pcre2 = cc.find_library('pcre2-8', required : false)
+   endif
+ endif
+ 

@@ -1,0 +1,4 @@
+superfluous-file-pattern (Files-Included) COPYING [debian/copyright:*]
+superfluous-file-pattern (Files-Included) gmodule/COPYING [debian/copyright:*]
+superfluous-file-pattern COPYING [debian/copyright:*]
+superfluous-file-pattern gmodule/COPYING [debian/copyright:*]

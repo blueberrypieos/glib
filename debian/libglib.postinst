@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright (c) 2026 The Blueberry Pie OS Authors
+# Usage: postinst configure|triggered|abort-upgrade|abort-remove|abort-deconfigure
+set -eu
+case "${1:-}" in
+	configure|triggered)
+		if [ -d /usr/share/glib-2.0/schemas ]; then
+			glib-compile-schemas /usr/share/glib-2.0/schemas || true
+		fi
+		;;
+esac
+exit 0
