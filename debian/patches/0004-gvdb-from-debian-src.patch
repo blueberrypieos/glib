@@ -1,0 +1,31 @@
+Description: Build gvdb from debian/src/subprojects/gvdb
+ GLib's git carries gvdb as a submodule, so the orig tarball has no gvdb
+ files. The packaging carries the gvdb sources GLib uses in
+ debian/src/subprojects/gvdb, and this builds them from there.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-21
+---
+--- a/meson.build
++++ b/meson.build
+@@ -1,5 +1,6 @@
+ # Modified 2026-12-19: find the pcre2-8 library by name with every compiler (LGPL-2.1 section 2(b)).
+ # Modified 2026-12-19: check for the Python test libraries when the tests are built (LGPL-2.1 section 2(b)).
++# Modified 2026-12-21: builds gvdb from debian/src/subprojects/gvdb (LGPL-2.1 section 2(b)).
+ project('glib', 'c',
+   version : '2.90.2',
+   # NOTE: See the policy in docs/meson-version.md before changing the Meson dependency
+@@ -2299,8 +2300,11 @@ else
+ endif
+ 
+ # Import the gvdb sources as a subproject to avoid having the copylib in-tree
+-subproject('gvdb', default_options: {'tests': false})
+-gvdb_dep = dependency('gvdb')
++gvdb_dep = declare_dependency(
++  sources: files('debian/src/subprojects/gvdb/gvdb/gvdb-builder.c',
++                 'debian/src/subprojects/gvdb/gvdb/gvdb-reader.c'),
++  include_directories: include_directories('debian/src/subprojects/gvdb'),
++)
+ 
+ libm = cc.find_library('m', required : false)
+ libffi_dep = dependency('libffi', version : '>= 3.0.0', default_options: {'werror': false, 'tests': false, 'doc': false})

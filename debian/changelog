@@ -1,3 +1,10 @@
+glib (2.90.2+ds1-2) blueberry-pie-os; urgency=medium
+
+  * Build from GLib's 2.90.2 git history. The packaging carries the gvdb
+    subproject that the release tarball includes.
+
+ -- Maxwell <maxwell@blueberrypieos.com>  Mon, 21 Dec 2026 00:00:00 +0000
+
 glib (2.90.2+ds1-1) blueberry-pie-os; urgency=medium
 
   * GLib 2.90.2

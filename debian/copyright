@@ -1077,14 +1077,6 @@ Files-Included:
  po/zh_TW.po
  subprojects/gi-docgen.wrap
  subprojects/gtk-doc.wrap
- subprojects/gvdb/COPYING
- subprojects/gvdb/gvdb/gvdb-builder.c
- subprojects/gvdb/gvdb/gvdb-builder.h
- subprojects/gvdb/gvdb/gvdb-format.h
- subprojects/gvdb/gvdb/gvdb-reader.c
- subprojects/gvdb/gvdb/gvdb-reader.h
- subprojects/gvdb/meson.build
- subprojects/gvdb/meson.options
  subprojects/gvdb.wrap
  subprojects/libffi.wrap
  subprojects/pcre2.wrap
@@ -1183,14 +1175,13 @@ Files: .gitlab-ci/thorough-test-wrapper.sh
  girepository/giflagsinfo.c
  girepository/giflagsinfo.h
  girepository/girepository-autocleanups.h
- subprojects/gvdb/meson.options
 Copyright: 2024 GNOME Foundation, Inc.
 License: LGPL-2.1-or-later
 
 Files: COPYING
  LICENSES/LGPL-2.1-or-later.txt
  gmodule/COPYING
- subprojects/gvdb/COPYING
+ debian/src/subprojects/gvdb/COPYING
 Copyright: 1991, 1999 Free Software Foundation, Inc.
 License: LicenseRef-GNU-license-document
 
@@ -1275,11 +1266,11 @@ Files: gio/gaction.c
  gio/strinfo.c
  glib/gtimezone.c
  glib/gtimezone.h
- subprojects/gvdb/gvdb/gvdb-builder.c
- subprojects/gvdb/gvdb/gvdb-builder.h
- subprojects/gvdb/gvdb/gvdb-format.h
- subprojects/gvdb/gvdb/gvdb-reader.c
- subprojects/gvdb/gvdb/gvdb-reader.h
+ debian/src/subprojects/gvdb/gvdb/gvdb-builder.c
+ debian/src/subprojects/gvdb/gvdb/gvdb-builder.h
+ debian/src/subprojects/gvdb/gvdb/gvdb-format.h
+ debian/src/subprojects/gvdb/gvdb/gvdb-reader.c
+ debian/src/subprojects/gvdb/gvdb/gvdb-reader.h
 Copyright: 2010 Codethink Limited
 License: LGPL-2.1-or-later
 
@@ -3113,10 +3104,6 @@ Files: subprojects/gi-docgen.wrap
  subprojects/zlib.wrap
 Copyright: Meson Wrap Database (wrapdb) contributors
 License: CC0-1.0
-
-Files: subprojects/gvdb/meson.build
-Copyright: 2022 Endless OS Foundation, LLC
-License: LGPL-2.1-or-later
 
 Files: tools/gen-visibility-macros.py
 Copyright: 2022 Collabora Inc.

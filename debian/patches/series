@@ -1,3 +1,4 @@
 0001-pcre2-library.patch
 0002-gettextize-native-only.patch
 0003-test-libraries-check.patch
+0004-gvdb-from-debian-src.patch
